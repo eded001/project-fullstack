@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Courier_Prime, Geist, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { MyHeader } from "@/components/header";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
@@ -25,7 +26,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="pt-BR"
       className={cn("h-full", "antialiased", geist.className, courierPrime.variable, "font-sans", inter.variable)}
     >
-      <body className="min-h-screen w-full flex-col]">
+      <body>
+        <MyHeader />
         {children}
       </body>
     </html>
