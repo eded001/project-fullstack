@@ -11,14 +11,14 @@ import (
 	"github.com/labstack/echo/v5/middleware"
 )
 
-type store struct {
-	mu    sync.RWMutex
-	items []string
+type ListStore struct {
+	mu     sync.RWMutex
+	entries []string
 }
 
 func main() {
 	e := echo.New()
-	s := &store{items: []string{}}
+	s := &ListStore{entries: []string{}}
 
 	e.Use(middleware.CORS("http://localhost:3000"))
 
@@ -37,29 +37,29 @@ func main() {
 	}
 }
 
-func (s *store) list(c *echo.Context) error {
+func (s *ListStore) list(c *echo.Context) error {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
 
 	return c.JSON(http.StatusOK, map[string]any{
 		"status": "ok",
-		"list":   s.items,
+		"list":   s.entries,
 	})
 }
 
-func (s *store) add(c *echo.Context) error {
+func (s *ListStore) add(c *echo.Context) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
-	s.items = append(s.items, c.Param("item"))
+	s.entries = append(s.entries, c.Param("item"))
 
 	return c.JSON(http.StatusOK, map[string]any{
 		"status": "ok",
-		"list":   s.items,
+		"list":   s.entries,
 	})
 }
 
-func (s *store) remove(c *echo.Context) error {
+func (s *ListStore) remove(c *echo.Context) error {
 	index, err := strconv.Atoi(c.Param("id"))
 	if err != nil {
 		return c.JSON(http.StatusBadRequest, map[string]any{
@@ -71,17 +71,17 @@ func (s *store) remove(c *echo.Context) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 
-	if index < 0 || index >= len(s.items) {
+	if index < 0 || index >= len(s.entries) {
 		return c.JSON(http.StatusNotFound, map[string]any{
 			"status":  "error",
 			"message": "Índice não encontrado",
 		})
 	}
 
-	s.items = slices.Delete(s.items, index, index+1)
+	s.entries = slices.Delete(s.entries, index, index+1)
 
 	return c.JSON(http.StatusOK, map[string]any{
 		"status": "ok",
-		"list":   s.items,
+		"list":   s.entries,
 	})
 }
