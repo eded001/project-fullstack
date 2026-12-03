@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Courier_Prime, Geist, Inter } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import { MyHeader } from "@/components/header";
+import { MyHeader } from "@/components/my-header";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 

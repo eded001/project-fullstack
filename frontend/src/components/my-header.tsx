@@ -10,7 +10,7 @@ export function MyHeader() {
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
   return (
-    <header className="bg-[#E61E26] fixed top-0 left-0 z-50 w-full border-b border-border">
+    <header className="bg-[#E61E26] sticky top-0 z-50 w-full border-b border-border">
       <div className="mx-auto flex w-full items-center justify-between gap-6 px-4 h-16">
         <Link href="/" className="inline-flex shrink-0 items-center gap-2 font-semibold">
           <Image
@@ -26,9 +26,11 @@ export function MyHeader() {
         </nav>
 
         <div className="hidden shrink-0 items-center gap-2 md:flex">
-          <Button>
-            <Link href="/form">Adicionar</Link>
-          </Button>
+          <Link href="/form">
+            <Button>
+              Adicionar
+            </Button>
+          </Link>
         </div>
 
         <Button
@@ -44,9 +46,11 @@ export function MyHeader() {
 
       {mobileOpen && (
         <div className="flex flex-col gap-4 border-t px-4 py-4 md:hidden">
-          <Button className="w-full justify-start">
-            <Link href="/form">Adicionar</Link>
-          </Button>
+          <Link href="/form">
+            <Button className="w-full justify-start">
+              Adicionar
+            </Button>
+          </Link>
         </div>
       )}
     </header>
